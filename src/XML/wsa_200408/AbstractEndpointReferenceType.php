@@ -13,7 +13,7 @@ use SimpleSAML\XMLSchema\Exception\MissingElementException;
 use SimpleSAML\XMLSchema\Exception\TooManyElementsException;
 use SimpleSAML\XMLSchema\XML\Constants\NS;
 
-use function array_pop;
+use function array_last;
 use function sprintf;
 
 /**
@@ -160,10 +160,10 @@ abstract class AbstractEndpointReferenceType extends AbstractWsaElement
 
         return new static(
             $address[0],
-            array_pop($referenceProperties),
-            array_pop($referenceParameters),
-            array_pop($portType),
-            array_pop($serviceName),
+            array_last($referenceProperties),
+            array_last($referenceParameters),
+            array_last($portType),
+            array_last($serviceName),
             self::getChildElementsFromXML($xml),
             self::getAttributesNSFromXML($xml),
         );

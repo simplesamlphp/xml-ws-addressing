@@ -11,7 +11,7 @@ use SimpleSAML\XML\SchemaValidatableElementTrait;
 use SimpleSAML\XMLSchema\Exception\InvalidDOMElementException;
 use SimpleSAML\XMLSchema\Exception\TooManyElementsException;
 
-use function array_pop;
+use function array_last;
 
 /**
  * A ProblemAction
@@ -52,6 +52,10 @@ final class ProblemAction extends AbstractProblemActionType implements SchemaVal
             TooManyElementsException::class,
         );
 
-        return new static(array_pop($action), array_pop($soapAction), self::getAttributesNSFromXML($xml));
+        return new static(
+            array_last($action),
+            array_last($soapAction),
+            self::getAttributesNSFromXML($xml),
+        );
     }
 }
