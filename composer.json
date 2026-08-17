@@ -46,7 +46,6 @@
             "simplesamlphp/composer-module-installer": true
         }
     },
-    "minimum-stability": "dev",
     "scripts": {
         "pre-commit": [
             "vendor/bin/phpcs -p",
